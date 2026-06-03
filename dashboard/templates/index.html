@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+
+<title>NIDS Dashboard</title>
+
+<link rel="stylesheet"
+href="{{ url_for('static', filename='style.css') }}">
+
+<meta http-equiv="refresh" content="5">
+
+<meta http-equiv="refresh" content="2">
+
+</head>
+
+<body>
+
+<h1>🛡 AI Based Network Intrusion Detection System</h1>
+
+<div class="container">
+
+<div class="card">
+<h2>Total Packets</h2>
+<p>{{ packets }}</p>
+</div>
+
+<div class="card">
+<h2>Normal Traffic</h2>
+<p>{{ normal }}</p>
+</div>
+
+<div class="card attack">
+<h2>Attacks Detected</h2>
+<p>{{ attacks }}</p>
+</div>
+
+<div class="card">
+    <h2>Attack Rate</h2>
+
+    <h1>{{ attack_percent }}%</h1>
+</div>
+
+<div style="width:400px; margin:50px auto;">
+    <canvas id="pieChart"></canvas>
+</div>
+
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+<script>
+var ctx = document.getElementById('pieChart');
+
+new Chart(ctx, {
+    type: 'pie',
+    data: {
+        labels: ['Normal Traffic', 'Attacks'],
+        datasets: [{
+            data: [{{ normal }}, {{ attacks }}],
+            backgroundColor: [
+                '#00ffff',
+                '#ff0000'
+            ]
+        }]
+    }
+});
+</script>
+
+<div class="alert-box">
+    <h2>⚠ Recent Alerts</h2>
+
+    <div class="attack">
+        Attack Detected
+    </div>
+
+    <div class="normal">
+        Normal Traffic
+    </div>
+
+    <div class="attack">
+        Attack Detected
+    </div>
+</div>
+
+</body>
+</html>
